@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>English Kids Club - Учим английский с 2 по 4 класс</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</style>
+</head>
+<body>
+
+<header>
+  <h1 onclick="showScreen('home')">🌈 English Kids Club 🎓</h1>
+  <nav>
+    <button onclick="showScreen('home')">🏠 Главная</button>
+    <button onclick="showScreen('class2')">✏️ 2 класс</button>
+    <button onclick="showScreen('class3')">🎨 3 класс</button>
+    <button onclick="showScreen('class4')">🚀 4 класс</button>
+    <button onclick="showScreen('reviews')">💬 Отзывы</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+<section id="home" class="screen active">
+  <div class="topic-content">
+    <h2>👋 Добро пожаловать!</h2>
+    <p style="text-align:center; font-size:1.2em; margin:15px 0;">
+      Учи английский весело и легко! Выбери свой класс:
+    </p>
+    <div class="class-grid">
+      <div class="class-card c2" onclick="showScreen('class2')">
+        <span class="emoji">🐱</span>
+        <h2>2 класс</h2>
+        <p>Алфавит, числа 1-10, первые слова</p>
+      </div>
+      <div class="class-card c3" onclick="showScreen('class3')">
+        <span class="emoji">🎨</span>
+        <h2>3 класс</h2>
+        <p>Цвета, числа 11-20, местоимения, артикли</p>
+      </div>
+      <div class="class-card c4" onclick="showScreen('class4')">
+        <span class="emoji">🚀</span>
+        <h2>4 класс</h2>
+        <p>Предлоги, числа 30-100, хобби</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 КЛАСС -->
+<section id="class2" class="screen">
+  <button class="back-btn" onclick="showScreen('home')">← Назад</button>
+  <div class="topic-content">
+    <h2>📚 2 класс</h2>
+    <div class="topics-list">
+      <div class="topic-card" onclick="showTopic('c2_alphabet')">
+        <span class="emoji">🔤</span>
+        <h3>Алфавит</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c2_task1')">
+        <span class="emoji">✍️</span>
+        <h3>Пропущенная буква</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c2_task2')">
+        <span class="emoji">🖼️</span>
+        <h3>Картинка и слово</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c2_plural')">
+        <span class="emoji">🐶🐶</span>
+        <h3>Множественное число</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c2_numbers')">
+        <span class="emoji">🔢</span>
+        <h3>Числа 1-10</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 КЛАСС -->
+<section id="class3" class="screen">
+  <button class="back-btn" onclick="showScreen('home')">← Назад</button>
+  <div class="topic-content">
+    <h2>🎨 3 класс</h2>
+    <div class="topics-list">
+      <div class="topic-card" onclick="showTopic('c3_colors')">
+        <span class="emoji">🌈</span>
+        <h3>Цвета</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c3_numbers')">
+        <span class="emoji">🔢</span>
+        <h3>Числа 11-20</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c3_pronouns')">
+        <span class="emoji">👤</span>
+        <h3>Местоимения</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c3_articles')">
+        <span class="emoji">📝</span>
+        <h3>Артикли a/an</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 КЛАСС -->
+<section id="class4" class="screen">
+  <button class="back-btn" onclick="showScreen('home')">← Назад</button>
+  <div class="topic-content">
+    <h2>🚀 4 класс</h2>
+    <div class="topics-list">
+      <div class="topic-card" onclick="showTopic('c4_prepositions')">
+        <span class="emoji">📍</span>
+        <h3>Предлоги</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c4_numbers')">
+        <span class="emoji">🔢</span>
+        <h3>Числа 30-100</h3>
+      </div>
+      <div class="topic-card" onclick="showTopic('c4_hobbies')">
+        <span class="emoji">⚽</span>
+        <h3>Хобби (-ing)</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТЕЙНЕР ДЛЯ ТЕМ -->
+<section id="topic-view" class="screen">
+  <button class="back-btn" id="topic-back-btn">← Назад</button>
+  <div id="topic-content-area" class="topic-content"></div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section id="reviews" class="screen">
+  <button class="back-btn" onclick="showScreen('home')">← Назад</button>
+  <div class="review-form">
+    <h2>💬 Оставь свой отзыв!</h2>
+    <p style="text-align:center; margin-bottom:10px;">Нам важно твоё мнение 🌟</p>
+    <input type="text" id="review-name" placeholder="Твоё имя" maxlength="30">
+    <input type="text" id="review-class" placeholder="В каком ты классе? (например: 2)" maxlength="10">
+    <textarea id="review-text" placeholder="Что тебе понравилось? Что улучшить?" maxlength="500"></textarea>
+    <button onclick="submitReview()">Отправить отзыв ✉️</button>
+    <div id="review-status" style="text-align:center; margin-top:10px; font-weight:bold;"></div>
+  </div>
+  <div class="reviews-list" id="reviews-list"></div>
+</section>
+
+</main>
+
+<footer>
+  <p>🌟 English Kids Club © Учим английский с удовольствием! 🌟</p>
+</footer>
+
+<script>
+/* ============ НАВИГАЦИЯ ============ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'reviews') renderReviews();
+}
+
+function showTopic(topicId) {
+  const area = document.getElementById('topic-content-area');
+  area.innerHTML = getTopicHTML(topicId);
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('topic-view').classList.add('active');
+  document.getElementById('topic-back-btn').onclick = () => {
+    const map = {
+      c2: 'class2', c3: 'class3', c4: 'class4'
+    };
+    const cls = topicId.split('_')[0];
+    showScreen(map[cls] || 'home');
+  };
+  window.scrollTo(0, 0);
+  initTopic(topicId);
+}
+
+/* ============ ОЗВУЧКА ============ */
+function speak(text, lang='en-US') {
+  if (!('speechSynthesis' in window)) {
+    alert('Озвучка не поддерживается в этом браузере');
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = 0.85;
+  u.pitch = 1.1;
+  speechSynthesis.speak(u);
+}
+
+/* ============ ПРОВЕРКА ОТВЕТОВ ============ */
+function checkInputs(containerId, answers) {
+  const container = document.getElementById(containerId);
+  const inputs = container.querySelectorAll('input[data-answer]');
+  let correct = 0;
+  inputs.forEach(inp => {
+    const userAns = inp.value.trim().toLowerCase();
+    const rightAns = inp.dataset.answer.toLowerCase();
+    inp.classList.remove('correct', 'incorrect');
+    if (userAns === rightAns) {
+      inp.classList.add('correct');
+      correct++;
+    } else if (userAns !== '') {
+      inp.classList.add('incorrect');
+    } else {
+      inp.classList.add('incorrect');
+    }
+  });
+  const banner = container.querySelector('.score-banner');
+  if (banner) {
+    banner.textContent = `Результат: ${correct} из ${inputs.length} ✅`;
+    banner.classList.add('show');
+  }
+}
+
+/* ============ ТЕМЫ: HTML ============ */
+function getTopicHTML(id) {
+  switch(id) {
+    case 'c2_alphabet': return alphabetHTML();
+    case 'c2_task1': return task1HTML();
+    case 'c2_task2': return task2HTML();
+    case 'c2_plural': return pluralHTML();
+    case 'c2_numbers': return numbers1to10HTML();
+    case 'c3_colors': return colorsHTML();
+    case 'c3_numbers': return numbers11to20HTML();
+    case 'c3_pronouns': return pronounsHTML();
+    case 'c3_articles': return articlesHTML();
+    case 'c4_prepositions': return prepositionsHTML();
+    case 'c4_numbers': return numbers30to100HTML();
+    case 'c4_hobbies': return hobbiesHTML();
+    default: return '<h2>Тема не найдена</h2>';
+  }
+}
+
+/* ---------- 2 КЛАСС: АЛФАВИТ ---------- */
+function alphabetHTML() {
+  const letters = [
+    ['A','apple','🍎'],['B','bear','🐻'],['C','cat','🐱'],['D','dog','🐶'],
+    ['E','elephant','🐘'],['F','fish','🐟'],['G','grape','🍇'],['H','hat','🎩'],
+    ['I','ice','🧊'],['J','juice','🧃'],['K','kite','🪁'],['L','lion','🦁'],
+    ['M','monkey','🐵'],['N','nose','👃'],['O','orange','🍊'],['P','pig','🐷'],
+    ['Q','queen','👸'],['R','rabbit','🐰'],['S','sun','☀️'],['T','tree','🌳'],
+    ['U','umbrella','☂️'],['V','violin','🎻'],['W','water','💧'],['X','box','📦'],
+    ['Y','yo-yo','🪀'],['Z','zebra','🦓']
+  ];
+  let html = `<h2>🔤 Английский алфавит</h2>
+    <div class="rule-box">
+      <h3>📖 Изучаем буквы!</h3>
+      <p>Нажимай на букву, чтобы услышать её произношение. Запомни слово и картинку!</p>
+    </div>
+    <div class="letters-grid">`;
+  letters.forEach(([l, w, e]) => {
+    html += `<div class="letter-card" onclick="speak('${l}. ${w}')">
+      <span class="big">${l}${l.toLowerCase()}</span>
+      <span class="emoji">${e}</span>
+      <span class="word">${w}</span>
+      <button class="speak-btn" onclick="event.stopPropagation(); speak('${l}. ${w}')">🔊 Слушать</button>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+/* ---------- 2 КЛАСС: ПРОПУЩЕННАЯ БУКВА ---------- */
+function task1HTML() {
+  const words = [
+    ['at','c','🐱','cat'],['og','d','🐶','dog'],
+    ['ish','f','🐟','fish'],['at','h','🎩','hat'],
+    ['ig','p','🐷','pig'],['ange','o','🍊','orange'],
+    ['ear','b','🐻','bear'],['un','s','☀️','sun']
+  ];
+  let html = `<h2>✍️ Задание 1: Пропущенная буква</h2>
+    <div class="rule-box">
+      <h3>📖 Правило</h3>
+      <p>В каждом слове пропущена ПЕРВАЯ буква. Напиши её в поле!</p>
+    </div>
+    <div class="exercise" id="ex-task1">
+      <h3>Впиши первую букву:</h3>`;
+  words.forEach(([rest, ans, emoji, full]) => {
+    html += `<div class="task-row">
+      <span class="emoji">${emoji}</span>
+      <input type="text" maxlength="1" data-answer="${ans}" placeholder="?">
+      <span style="font-size:1.5em; font-weight:bold;">${rest}</span>
+      <button class="speak-btn" onclick="speak('${full}')">🔊</button>
+    </div>`;
+  });
+  html += `<button class="check-btn" onclick="checkInputs('ex-task1')">Проверить ✅</button>
+    <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 2 КЛАСС: КАРТИНКА И СЛОВО ---------- */
+function task2HTML() {
+  const items = [
+    ['🐱','cat'],['🐶','dog'],['🐟','fish'],['🐷','pig'],
+    ['🐰','rabbit'],['🐻','bear'],['🍎','apple'],['🌳','tree']
+  ];
+  let html = `<h2>🖼️ Задание 2: Соотнеси картинку со словом</h2>
+    <div class="rule-box">
+      <h3>📖 Задание</h3>
+      <p>Посмотри на картинку и напиши слово на английском!</p>
+    </div>
+    <div class="exercise" id="ex-task2">
+      <div class="match-grid">`;
+  items.forEach(([emoji, word]) => {
+    html += `<div class="match-item">
+      <span class="emoji">${emoji}</span>
+      <button class="speak-btn" onclick="speak('${word}')">🔊</button>
+      <input type="text" data-answer="${word}" placeholder="Напиши слово">
+    </div>`;
+  });
+  html += `</div>
+    <button class="check-btn" onclick="checkInputs('ex-task2')">Проверить ✅</button>
+    <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 2 КЛАСС: МНОЖЕСТВЕННОЕ ЧИСЛО ---------- */
+function pluralHTML() {
+  const words = [
+    ['cat','cats','🐱'],['dog','dogs','🐶'],['book','books','📕'],
+    ['pen','pens','🖊️'],['box','boxes','📦'],['bus','buses','🚌'],
+    ['apple','apples','🍎'],['fish','fish','🐟']
+  ];
+  let html = `<h2>🐶🐶 Множественное число</h2>
+    <div class="rule-box">
+      <h3>📖 Правило</h3>
+      <p>Чтобы сделать слово множественным (много предметов), добавляем:</p>
+      <p>• <b>-s</b> в большинстве случаев: cat → cats</p>
+      <p>• <b>-es</b> после s, x, sh, ch: box → boxes, bus → buses</p>
+      <p>• Исключения: fish → fish (не меняется!)</p>
+    </div>
+    <div class="exercise" id="ex-plural">
+      <h3>Напиши слова во множественном числе:</h3>`;
+  words.forEach(([sing, plur, emoji]) => {
+    html += `<div class="task-row">
+      <span class="emoji">${emoji}</span>
+      <span style="font-size:1.3em;"><b>${sing}</b> →</span>
+      <input type="text" data-answer="${plur}" placeholder="?">
+      <button class="speak-btn" onclick="speak('${plur}')">🔊</button>
+    </div>`;
+  });
+  html += `<button class="check-btn" onclick="checkInputs('ex-plural')">Проверить ✅</button>
+    <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 2 КЛАСС: ЧИСЛА 1-10 ---------- */
+function numbers1to10HTML() {
+  const nums = [
+    [1,'one','🕯️'],[2,'two','🕯️🕯️'],[3,'three','🕯️🕯️🕯️'],
+    [4,'four','🕯️🕯️🕯️🕯️'],[5,'five','🕯️🕯️🕯️🕯️🕯️'],
+    [6,'six','🍎🍎🍎🍎🍎🍎'],[7,'seven','⭐⭐⭐\n⭐⭐⭐⭐'],
+    [8,'eight','🎈🎈🎈🎈🎈🎈🎈🎈'],[9,'nine','🌸🌸🌸🌸🌸🌸🌸🌸🌸'],
+    [10,'ten','🌟🌟🌟🌟\n🌟🌟🌟🌟\n🌟🌟']
+  ];
+  let html = `<h2>🔢 Числа от 1 до 10</h2>
+    <div class="rule-box">
+      <h3>📖 Изучаем числа!</h3>
+      <p>Нажимай на карточку, чтобы услышать число. Считай предметы!</p>
+    </div>
+    <div class="numbers-grid">`;
+  nums.forEach(([n, w, e]) => {
+    html += `<div class="number-card" onclick="speak('${w}')">
+      <div class="num">${n}</div>
+      <div class="candles">${e}</div>
+      <div class="word">${w}</div>
+      <button class="speak-btn" onclick="event.stopPropagation(); speak('${w}')">🔊</button>
+    </div>`;
+  });
+  html += `</div>
+    <div class="exercise" id="ex-num1">
+      <h3>✍️ Задание: посчитай предметы и напиши число на английском!</h3>
+      <div class="match-grid">
+        <div class="match-item"><span class="emoji">🍎🍎🍎</span><input type="text" data-answer="three" placeholder="?"></div>
+        <div class="match-item"><span class="emoji">🐱🐱🐱🐱🐱</span><input type="text" data-answer="five" placeholder="?"></div>
+        <div class="match-item"><span class="emoji">⭐⭐</span><input type="text" data-answer="two" placeholder="?"></div>
+        <div class="match-item"><span class="emoji">🎈</span><input type="text" data-answer="one" placeholder="?"></div>
+        <div class="match-item"><span class="emoji">🌸🌸🌸🌸🌸🌸🌸</span><input type="text" data-answer="seven" placeholder="?"></div>
+        <div class="match-item"><span class="emoji">🌟🌟🌟🌟🌟🌟</span><input type="text" data-answer="six" placeholder="?"></div>
+      </div>
+      <button class="check-btn" onclick="checkInputs('ex-num1')">Проверить ✅</button>
+      <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 3 КЛАСС: ЦВЕТА ---------- */
+function colorsHTML() {
+  const colors = [
+    ['red','#e74c3c','🍎'],['blue','#3498db','💙'],['green','#27ae60','🌿'],
+    ['yellow','#f1c40f','🌻'],['orange','#e67e22','🍊'],['purple','#9b59b6','🍇'],
+    ['pink','#fd79a8','🌸'],['brown','#8b4513','🐻'],['black','#2d3436','🖤'],
+    ['white','#ecf0f1','☁️']
+  ];
+  let html = `<h2>🌈 Цвета / Colors</h2>
+    <div class="rule-box">
+      <h3>📖 Изучаем цвета!</h3>
+      <p>Нажимай на цвет, чтобы услышать его название.</p>
+    </div>
+    <div class="colors-grid">`;
+  colors.forEach(([name, hex, emoji]) => {
+    const textColor = (name === 'yellow' || name === 'white') ? '#2d3436' : 'white';
+    html += `<div class="color-card" style="background:${hex}; color:${textColor};" onclick="speak('${name}')">
+      <div style="font-size:2em;">${emoji}</div>
+      <div>${name}</div>
+      <button class="speak-btn" onclick="event.stopPropagation(); speak('${name}')">🔊</button>
+    </div>`;
+  });
+  html += `</div>
+    <div class="exercise" id="ex-colors">
+      <h3>✍️ Задание: какого цвета предмет? Напиши цвет на английском!</h3>
+      <div class="match-grid">
+        <div class="match-item"><div style="font-size:3em;">🎒</div><input type="text" data-answer="red" placeholder="Красный?"></div>
+        <div class="match-item"><div style="font-size:3em;">🌻</div><input type="text" data-answer="yellow" placeholder="Желтый?"></div>
+        <div class="match-item"><div style="font-size:3em;">🐻</div><input type="text" data-answer="brown" placeholder="Коричневый?"></div>
+        <div class="match-item"><div style="font-size:3em;">🌿</div><input type="text" data-answer="green" placeholder="Зеленый?"></div>
+        <div class="match-item"><div style="font-size:3em;">💙</div><input type="text" data-answer="blue" placeholder="Синий?"></div>
+        <div class="match-item"><div style="font-size:3em;">🍇</div><input type="text" data-answer="purple" placeholder="Фиолетовый?"></div>
+      </div>
+      <button class="check-btn" onclick="checkInputs('ex-colors')">Проверить ✅</button>
+      <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 3 КЛАСС: ЧИСЛА 11-20 ---------- */
+function numbers11to20HTML() {
+  const nums = [
+    [11,'eleven'],[12,'twelve'],[13,'thirteen'],[14,'fourteen'],[15,'fifteen'],
+    [16,'sixteen'],[17,'seventeen'],[18,'eighteen'],[19,'nineteen'],[20,'twenty']
+  ];
+  let html = `<h2>🔢 Числа от 11 до 20</h2>
+    <div class="rule-box">
+      <h3>📖 Запомни!</h3>
+      <p>Числа 11 и 12 — особенные. А числа 13-19 заканчиваются на <b>-teen</b>!</p>
+    </div>
+    <div class="numbers-grid">`;
+  nums.forEach(([n, w]) => {
+    const dots = '⭐'.repeat(Math.min(n, 10));
+    html += `<div class="number-card" onclick="speak('${w}')">
+        <div class="num">${n}</div>
+        <div style="font-size:0.9em;">⭐⭐⭐</div>
+        <div class="word">${w}</div>
+      <button class="speak-btn" onclick="event.stopPropagation(); speak('${w}')">🔊</button>
+    </div>`;
+  });
+  html += `</div>
+    <div class="exercise" id="ex-num2">
+      <h3>✍️ Задание: напиши число на английском!</h3>
+      <div class="match-grid">
+        <div class="match-item"><div style="font-size:3em;">🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈</div><div>12 шариков</div><input type="text" data-answer="twelve" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟</div><div>15 звёзд</div><input type="text" data-answer="fifteen" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎</div><div>18 яблок</div><input type="text" data-answer="eighteen" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱</div><div>13 кошек</div><input type="text" data-answer="thirteen" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸</div><div>19 цветов</div><input type="text" data-answer="nineteen" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈</div><div>16 шаров</div><input type="text" data-answer="sixteen" placeholder="?"></div>
+      </div>
+      <button class="check-btn" onclick="checkInputs('ex-num2')">Проверить ✅</button>
+      <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 3 КЛАСС: МЕСТОИМЕНИЯ ---------- */
+function pronounsHTML() {
+  let html = `<h2>👤 Личные местоимения</h2>
+    <div class="rule-box">
+      <h3>📖 Правило</h3>
+      <table class="pronouns-table">
+        <tr><th>Англ.</th><th>Русский</th><th>Когда используем</th></tr>
+        <tr><td><b>I</b></td><td>я</td><td>говорю о себе</td></tr>
+        <tr><td><b>you</b></td><td>ты / вы</td><td>обращаемся к кому-то</td></tr>
+        <tr><td><b>he</b></td><td>он</td><td>о мальчике / мужчине</td></tr>
+        <tr><td><b>she</b></td><td>она</td><td>о девочке / женщине</td></tr>
+        <tr><td><b>it</b></td><td>оно / это</td><td>о предмете или животном</td></tr>
+        <tr><td><b>we</b></td><td>мы</td><td>я + кто-то ещё</td></tr>
+        <tr><td><b>they</b></td><td>они</td><td>о нескольких людях/предметах</td></tr>
+      </table>
+    </div>
+    <div class="exercise" id="ex-pronouns">
+      <h3>✍️ Задание: вставь правильное местоимение!</h3>
+      <div class="sentence-task">👦 Tom is my friend. <input type="text" data-answer="he" placeholder="?"> is funny.</div>
+      <div class="sentence-task">👧 Anna is a girl. <input type="text" data-answer="she" placeholder="?"> is kind.</div>
+      <div class="sentence-task">🐱 The cat is small. <input type="text" data-answer="it" placeholder="?"> is cute.</div>
+      <div class="sentence-task">👦👧 Tom and Anna are friends. <input type="text" data-answer="they" placeholder="?"> play together.</div>
+      <div class="sentence-task">👨👩 Mum and Dad are at home. <input type="text" data-answer="they" placeholder="?"> are cooking.</div>
+      <div class="sentence-task">🧒 I have a sister. <input type="text" data-answer="she" placeholder="?"> is little.</div>
+      <div class="sentence-task">👫 You and I are friends. <input type="text" data-answer="we" placeholder="?"> are happy.</div>
+      <div class="sentence-task">📖 The book is interesting. <input type="text" data-answer="it" placeholder="?"> is big.</div>
+      <button class="check-btn" onclick="checkInputs('ex-pronouns')">Проверить ✅</button>
+      <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 3 КЛАСС: АРТИКЛИ ---------- */
+function articlesHTML() {
+  var aWords = [['cat','🐱'],['dog','🐶'],['book','📕'],['pen','🖊️'],['tree','🌳']];
+  var anWords = [['orange','🍊'],['egg','🥚'],['umbrella','☂️'],['ice','🧊'],['ant','🐜'],['elephant','🐘'],['apple','🍎']];
+  var html = '<h2> Артикли A / AN</h2>' +
+    '<div class="rule-box">' +
+      '<h3>📖 Правило</h3>' +
+      '<p>• <b>A</b> — ставим перед словами, начинающимися на СОГЛАСНЫЙ звук: a cat, a dog</p>' +
+      '<p>• <b>AN</b> — ставим перед словами, начинающимися на ГЛАСНЫЙ звук (a, e, i, o, u): an apple, an orange</p>' +
+      '<p>🎧 Главное — слушать ЗВУК, а не букву!</p>' +
+    '</div>' +
+    '<div class="exercise" id="ex-articles">' +
+      '<h3>✍️ Задание: перетащи слова в нужный столбик!</h3>' +
+      '<div class="words-pool" id="words-pool">';
+  var allWords = [];
+  for (var i = 0; i < aWords.length; i++) {
+    allWords.push({w: aWords[i][0], e: aWords[i][1], a: 'a'});
+  }
+  for (var i = 0; i < anWords.length; i++) {
+    allWords.push({w: anWords[i][0], e: anWords[i][1], a: 'an'});
+  }
+  allWords.sort(function() { return Math.random() - 0.5; });
+  for (var i = 0; i < allWords.length; i++) {
+    var item = allWords[i];
+    html += '<div class="drag-word" draggable="true" data-answer="' + item.a + '" data-word="' + item.w + '">' + item.e + ' ' + item.w + '</div>';
+  }
+  html += '</div>' +
+      '<div class="drop-zone-container">' +
+        '<div class="drop-column" id="drop-a" data-col="a">' +
+          '<h4>A</h4>' +
+          '<div class="dropped-words"></div>' +
+        '</div>' +
+        '<div class="drop-column" id="drop-an" data-col="an">' +
+          '<h4>AN</h4>' +
+          '<div class="dropped-words"></div>' +
+        '</div>' +
+      '</div>' +
+      '<button class="check-btn" onclick="checkArticles()">Проверить ✅</button>' +
+      '<div class="score-banner"></div>' +
+    '</div>';
+  return html;
+}
+
+/* ---------- 4 КЛАСС: ПРЕДЛОГИ ---------- */
+function prepositionsHTML() {
+  const preps = [
+    ['in','🐱📦','в (inside)'],['on','🐱📦','на (сверху)'],
+    ['under','📦🐱','под'],['near','🐱 📦','рядом'],
+    ['next to','🐱📦','возле'],['between','📦🐱📦','между'],
+    ['in front of','🐱 📦','перед'],['behind','📦 🐱','за/позади']
+  ];
+  let html = `<h2>📍 Предлоги места</h2>
+    <div class="rule-box">
+      <h3>📖 Изучаем предлоги!</h3>
+      <p>Предлоги показывают, ГДЕ находится предмет. Нажми на карточку!</p>
+    </div>
+    <div class="prepositions-grid">`;
+  preps.forEach(([p, scene, desc]) => {
+    html += `<div class="prep-card" onclick="speak('${p}')">
+      <div class="scene">${scene}</div>
+      <div class="prep-word">${p}</div>
+      <div style="color:#636e72; font-size:0.9em;">${desc}</div>
+      <button class="speak-btn" onclick="event.stopPropagation(); speak('${p}')">🔊</button>
+    </div>`;
+  });
+  html += `</div>
+    <div class="exercise" id="ex-prep1">
+      <h3>✍️ Задание 1: где находится кот 🐱 относительно коробки 📦?</h3>
+      <div class="scene-big">
+        <div>🌳 🌸 🌼 🌺 🌷</div>
+        <div style="margin:15px 0;">📦 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🐱 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 📦</div>
+        <div>🌿 🍀 🌱 🌾 🍃</div>
+      </div>
+      <p style="text-align:center; font-size:1.2em;">Кот находится <input type="text" data-answer="between" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:150px;"> двумя коробками.</p>
+    </div>
+    <div class="exercise" id="ex-prep2">
+      <h3>✍️ Задание 2: вставь нужный предлог!</h3>
+      <div class="sentence-task">🐱📦 The cat is <input type="text" data-answer="in" placeholder="?"> the box. (внутри)</div>
+      <div class="sentence-task">📦<br>🐱 The cat is <input type="text" data-answer="under" placeholder="?"> the box. (под)</div>
+      <div class="sentence-task">🐱<br>📦 The cat is <input type="text" data-answer="on" placeholder="?"> the box. (на)</div>
+      <div class="sentence-task">📦 🐱 The cat is <input type="text" data-answer="next to" placeholder="?"> the box. (возле)</div>
+      <div class="sentence-task">🐱 📦 The cat is <input type="text" data-answer="in front of" placeholder="?"> the box. (перед)</div>
+      <div class="sentence-task">📦 🐱 The cat is <input type="text" data-answer="behind" placeholder="?"> the box. (позади)</div>
+      <button class="check-btn" onclick="checkInputs('ex-prep2')">Проверить ✅</button>
+      <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 4 КЛАСС: ЧИСЛА 30-100 ---------- */
+function numbers30to100HTML() {
+  const nums = [
+    [10,'ten'],[20,'twenty'],[30,'thirty'],[40,'forty'],[50,'fifty'],
+    [60,'sixty'],[70,'seventy'],[80,'eighty'],[90,'ninety'],[100,'one hundred']
+  ];
+  let html = `<h2>🔢 Числа от 30 до 100</h2>
+    <div class="rule-box">
+      <h3>📖 Правило</h3>
+      <p>• Десятки заканчиваются на <b>-ty</b>: twenty, thirty, forty...</p>
+      <p>• Составные числа: thirty-five (35), forty-two (42)</p>
+      <p>• 100 — <b>one hundred</b></p>
+    </div>
+    <div class="numbers-grid">`;
+  nums.forEach(([n, w]) => {
+    html += `<div class="number-card" onclick="speak('${w}')">
+      <div class="num">${n}</div>
+      <div class="word">${w}</div>
+      <button class="speak-btn" onclick="event.stopPropagation(); speak('${w}')">🔊</button>
+    </div>`;
+  });
+  html += `</div>
+    <div class="exercise" id="ex-num3">
+      <h3>✍️ Задание: напиши число на английском!</h3>
+      <div class="match-grid">
+        <div class="match-item"><div style="font-size:3em;">🍎×35</div><div>35 яблок</div><input type="text" data-answer="thirty-five" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">⭐×42</div><div>42 звезды</div><input type="text" data-answer="forty-two" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🎈×67</div><div>67 шаров</div><input type="text" data-answer="sixty-seven" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🌸×88</div><div>88 цветов</div><input type="text" data-answer="eighty-eight" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🌟×100</div><div>100 звёзд</div><input type="text" data-answer="one hundred" placeholder="?"></div>
+        <div class="match-item"><div style="font-size:3em;">🐱×53</div><div>53 кота</div><input type="text" data-answer="fifty-three" placeholder="?"></div>
+      </div>
+      <button class="check-btn" onclick="checkInputs('ex-num3')">Проверить ✅</button>
+      <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- 4 КЛАСС: ХОББИ ---------- */
+function hobbiesHTML() {
+  const hobbies = [
+    ['read','📖','читать'],['run','🏃','бегать'],['swim','🏊','плавать'],
+    ['dance','💃','танцеввать'],['sing','🎤','петь'],['draw','🎨','рисовать'],
+    ['play football','⚽','играть в футбол'],['play tennis','🎾','играть в теннис'],
+    ['ride a bike','🚴','кататься на велосипеде'],['cook','🍳','готовить'],
+    ['play the piano','🎹','играть на пианино'],['sleep','😴','спать']
+  ];
+  let html = `<h2>⚽ Хобби и -ING</h2>
+    <div class="rule-box">
+      <h3>📖 Правило</h3>
+      <p>Когда мы говорим, что кто-то <b>занят делом прямо сейчас</b>, добавляем <b>-ing</b>:</p>
+      <p>• read → read<b>ing</b> (читает)</p>
+      <p>• run → run<b>ning</b> (бегает)</p>
+      <p>• swim → swimm<b>ing</b> (плавает) — некоторые слова удваивают букву!</p>
+      <p>• dance → danc<b>ing</b> (танцует) — немая "e" в конце часто отпадает!</p>
+    </div>
+    <div class="rule-box">
+      <h3>📚 Слова для изучения (нажми, чтобы услышать):</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">`;
+  hobbies.forEach(([w, e]) => {
+    html += `<button class="speak-btn" onclick="speak('${w}')">${e} ${w}</button>`;
+  });
+  html += `</div></div>
+    <div class="exercise" id="ex-hobbies">
+      <h3>✍️ Задание: чем занимаются ребята? Напиши действие с -ing!</h3>
+      <div class="hobby-scene">
+        <div class="person-row">
+          <div class="person">👦</div>
+          <div class="name">Tom</div>
+          <div class="action-emoji">⚽</div>
+          <span>Tom is</span>
+          <input type="text" data-answer="playing football" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:200px;">
+        </div>
+        <div class="person-row">
+          <div class="person">👧</div>
+          <div class="name">Anna</div>
+          <div class="action-emoji">💃</div>
+          <span>Anna is</span>
+          <input type="text" data-answer="dancing" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:200px;">
+        </div>
+        <div class="person-row">
+          <div class="person">👦</div>
+          <div class="name">Ben</div>
+          <div class="action-emoji">📖</div>
+          <span>Ben is</span>
+          <input type="text" data-answer="reading" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:200px;">
+        </div>
+        <div class="person-row">
+          <div class="person">👧</div>
+          <div class="name">Kate</div>
+          <div class="action-emoji">🎨</div>
+          <span>Kate is</span>
+          <input type="text" data-answer="drawing" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:200px;">
+        </div>
+        <div class="person-row">
+          <div class="person">👦</div>
+          <div class="name">Max</div>
+          <div class="action-emoji">🏊</div>
+          <span>Max is</span>
+          <input type="text" data-answer="swimming" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:200px;">
+        </div>
+        <div class="person-row">
+          <div class="person">👧</div>
+          <div class="name">Lily</div>
+          <div class="action-emoji">🎤</div>
+          <span>Lily is</span>
+          <input type="text" data-answer="singing" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:200px;">
+        </div>
+        <div class="person-row">
+          <div class="person">👦</div>
+          <div class="name">Sam</div>
+          <div class="action-emoji">🚴</div>
+          <span>Sam is</span>
+          <input type="text" data-answer="riding a bike" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:200px;">
+        </div>
+        <div class="person-row">
+          <div class="person">👧</div>
+          <div class="name">Mia</div>
+          <div class="action-emoji">🎹</div>
+          <span>Mia is</span>
+          <input type="text" data-answer="playing the piano" placeholder="?" style="padding:5px 10px; border:2px solid #b2bec3; border-radius:8px; font-size:1em; width:200px;">
+        </div>
+      </div>
+      <button class="check-btn" onclick="checkInputs('ex-hobbies')">Проверить ✅</button>
+      <div class="score-banner"></div>
+    </div>`;
+  return html;
+}
+
+/* ---------- ИНИЦИАЛИЗАЦИЯ ---------- */
+function initTopic(id) {
+  if (id === 'c3_articles') {
+    setTimeout(initDragDrop, 50);
+  }
+}
+/* ============ ОТЗЫВЫ ============ */
+function submitReview() {
+  const name = document.getElementById('review-name').value.trim();
+  const cls = document.getElementById('review-class').value.trim();
+  const text = document.getElementById('review-text').value.trim();
+  const status = document.getElementById('review-status');
+  if (!name || !text) {
+    status.style.color = '#d63031';
+    status.textContent = '❗ Заполни имя и текст отзыва!';
+    return;
+  }
+  const reviews = JSON.parse(localStorage.getItem('ekc_reviews') || '[]');
+  reviews.unshift({
+    name, cls, text,
+    date: new Date().toLocaleString('ru-RU')
+  });
+  localStorage.setItem('ekc_reviews', JSON.stringify(reviews));
+  status.style.color = '#00b894';
+  status.textContent = '✅ Спасибо! Твой отзыв отправлен!';
+  document.getElementById('review-name').value = '';
+  document.getElementById('review-class').value = '';
+  document.getElementById('review-text').value = '';
+  renderReviews();
+}
+
+function renderReviews() {
+  const list = document.getElementById('reviews-list');
+  const reviews = JSON.parse(localStorage.getItem('ekc_reviews') || '[]');
+  if (reviews.length === 0) {
+    list.innerHTML = '<p style="text-align:center; color:#636e72; padding:20px;">Пока нет отзывов. Будь первым! 🌟</p>';
+    return;
+  }
+  list.innerHTML = '<h2 style="text-align:center; color:#0984e3; margin:20px 0;">💬 Отзывы наших учеников</h2>' +
+    reviews.map(r => `
+      <div class="review-item">
+        <div class="name">${escapeHTML(r.name)} ${r.cls ? '('+escapeHTML(r.cls)+' класс)' : ''}</div>
+        <div class="date">${r.date}</div>
+        <div class="text">${escapeHTML(r.text)}</div>
+      </div>
+    `).join('');
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// При загрузке
+window.addEventListener('load', () => {
+  // Приветственная озвучка отключена, чтобы не пугать
+});
+
+function initDragDrop() {
+  var pool = document.getElementById('words-pool');
+  if (!pool) return;
+  var dragged = null;
+  var selected = null;
+
+  function placeWord(word, col) {
+    var droppedArea = col.querySelector('.dropped-words');
+    if (!droppedArea) return;
+    droppedArea.appendChild(word);
+    word.classList.add('placed');
+    word.classList.remove('correct', 'incorrect', 'selected');
+  }
+
+  function returnWord(word) {
+    pool.appendChild(word);
+    word.classList.remove('placed', 'correct', 'incorrect', 'selected');
+  }
+
+  var dragWords = document.querySelectorAll('#ex-articles .drag-word');
+  for (var i = 0; i < dragWords.length; i++) {
+    (function(el) {
+      el.addEventListener('dragstart', function(e) {
+        dragged = el;
+        el.classList.add('dragging');
+        el.classList.remove('selected');
+        selected = null;
+        if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+      });
+      el.addEventListener('dragend', function() {
+        el.classList.remove('dragging');
+        dragged = null;
+      });
+      // Клик — альтернатива перетаскиванию (работает и на сенсорных экранах)
+      el.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (el.classList.contains('placed')) {
+          returnWord(el);
+          return;
+        }
+        if (selected === el) {
+          el.classList.remove('selected');
+          selected = null;
+          return;
+        }
+        if (selected) selected.classList.remove('selected');
+        selected = el;
+        el.classList.add('selected');
+      });
+    })(dragWords[i]);
+  }
+
+  var dropCols = document.querySelectorAll('#ex-articles .drop-column');
+  for (var j = 0; j < dropCols.length; j++) {
+    (function(col) {
+      col.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        col.classList.add('drag-over');
+      });
+      col.addEventListener('dragleave', function() {
+        col.classList.remove('drag-over');
+      });
+      col.addEventListener('drop', function(e) {
+        e.preventDefault();
+        col.classList.remove('drag-over');
+        if (dragged) {
+          placeWord(dragged, col);
+          dragged = null;
+        }
+      });
+      col.addEventListener('click', function() {
+        if (selected) {
+          placeWord(selected, col);
+          selected = null;
+        }
+      });
+    })(dropCols[j]);
+  }
+}
+
+function checkArticles() {
+  var words = document.querySelectorAll('#ex-articles .drag-word');
+  var correct = 0;
+  var total = words.length;
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i];
+    w.classList.remove('correct', 'incorrect');
+    var colEl = w.closest('.drop-column');
+    if (!colEl) {
+      w.classList.add('incorrect');
+      continue;
+    }
+    var col = colEl.getAttribute('data-col');
+    var ans = w.getAttribute('data-answer');
+    if (col === ans) {
+      w.classList.add('correct');
+      correct++;
+    } else {
+      w.classList.add('incorrect');
+    }
+  }
+  var banner = document.querySelector('#ex-articles .score-banner');
+  if (banner) {
+    banner.textContent = 'Результат: ' + correct + ' из ' + total + ' ✅';
+    banner.classList.add('show');
+  }
+}
+
+</script>
+
+</body>
+</html>
